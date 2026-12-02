@@ -2,7 +2,7 @@
 
 TransitFlow is a local-first public transportation analytics and planning application. It combines published service schedules, passenger counts, fleet inventory, and population samples so a planner can see where service is strained and test a change before moving vehicles or changing headways.
 
-## Run on Windows
+## How to Run on Windows
 
 Install 64-bit Python 3.12 if it is missing. From PowerShell in this project folder, run the following. The virtual environment is local to this folder and activation is optional. [Python for Windows](https://www.python.org/downloads/windows/)
 
@@ -18,7 +18,7 @@ One Uvicorn process serves the API, HTML, maps, and charts. SQLite saves to a lo
 
 If port 8000 is busy, change `--port` in the command and use the same port in the browser. To set environment variables, assign them in PowerShell before launching, for example `$env:TRANSITFLOW_SEED_DEMO = '0'`. `.env.example` documents settings. Use Uvicorn's `--env-file` only with `python-dotenv` installed.
 
-## Demo walkthrough
+## Demo walkthrough for the project
 
 1. In **Overview**, filter ridership by service date, route, or time period. Compare the selected date's boardings to the prior day and view route demand, peak hours, and current fleet metrics.
 2. In **Optimization**, run the morning fleet plan. Compare active vehicle allocation, estimated wait and headway, offered capacity, unmet demand, utilization, and service cost before and after. The plan is saved for reporting.
@@ -28,7 +28,7 @@ If port 8000 is busy, change `--port` in the command and use the same port in th
 
 Other workflows include route CRUD with ordered stops, vehicle registration and assignment, maintenance status, network search, alerts and a data-grounded local natural-language assistant. The assistant handles supported questions about demand, crowding, walking access, and route scenarios without an external model or API key.
 
-## Import real data
+## Import real data 
 
 **Duluth Transit Authority** publishes a GTFS Schedule ZIP. Under **Settings**, choose **Import Duluth Transit GTFS** to download it directly from the agency. Alternatively, download the ZIP and upload it as **GTFS schedule**. The built-in import records the official feed URL. Select the resulting network to explore its published network and schedules. Ridership and operations remain empty until you provide observations for that agency. [Duluth Transit Authority Developer Resources](https://www.duluthtransit.com/home/doing-business/developer-resources/)
 
@@ -56,7 +56,7 @@ The integer solver allocates vehicles by marginal improvement in demand-weighted
 
 Route alternatives use NetworkX shortest paths over the directed graph of representative transit stop sequences. The comparison flags distance and removed stops. It evaluates existing transit connections and uses geographic segment distance. A route planner still needs to check street geometry, maneuver restrictions, transfer quality, service equity, and travel times before implementing a change.
 
-### Forecast and performance
+### Forecast and performance(Still working)
 
 Forecasting compares an hour-of-week historical mean baseline with a small scikit-learn gradient boosting regressor on calendar and historical demand features. It uses at most 400 days of history and a chronological holdout, reports MAE, RMSE, and MAPE computed on eligible nonzero actuals, then uses the lower-RMSE model for the forward series. Unknown hours remain missing. A route's hourly forecast is compared with its modeled seats per hour to surface crowding risk. The demonstration forecast measures performance on synthetic counts.
 
@@ -112,5 +112,4 @@ For PostgreSQL install the `psycopg[binary]` driver and set `TRANSITFLOW_DATABAS
 Open these screens in the running application to reproduce the browser checks. [Overview](http://127.0.0.1:8000/#overview) shows the network and optimization summary. [Optimization](http://127.0.0.1:8000/#optimization) shows the before-and-after comparison and the scenario tool. [Geographic Intelligence](http://127.0.0.1:8000/#geography) shows route and walking-access layers. The desktop layout was checked at 1440 px and the mobile navigation at 390 px.
 
 ## Future enhancements
-
 Add automated GTFS-Realtime ingestion, real operating cost calibration, travel-time and street-network walking models, stronger spatial demand data, and evaluation against agency-measured boarding and waiting times. Feed refreshes are manual in this build and operate on demand from the app.
