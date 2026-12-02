@@ -1,0 +1,22 @@
+{
+  "agency": {
+    "id": "sample-network",
+    "name": "Sample Upload Network",
+    "timezone": "Asia/Kolkata",
+    "currency": "INR"
+  },
+  "stops": [
+    {"id": "SAMPLE-A", "name": "Example Exchange", "lat": 12.9717, "lon": 77.5946},
+    {"id": "SAMPLE-B", "name": "Example Library", "lat": 12.9734, "lon": 77.6054},
+    {"id": "SAMPLE-C", "name": "Example Terminal", "lat": 12.9728, "lon": 77.6144}
+  ],
+  "routes": [
+    {
+      "id": "SAMPLE-1",
+      "name": "Example Cross-City Service",
+      "round_trip_minutes": 42,
+      "operating_cost_hour": 600,
+      "stop_ids": ["SAMPLE-A", "SAMPLE-B", "SAMPLE-C"]
+    }
+  ]
+}

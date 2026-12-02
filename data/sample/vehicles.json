@@ -1,0 +1,6 @@
+{
+  "vehicles": [
+    {"id": "SAMPLE-BUS-1", "name": "Example Bus One", "capacity": 48, "status": "active", "route_id": "SAMPLE-1"},
+    {"id": "SAMPLE-BUS-2", "name": "Example Bus Two", "capacity": 48, "status": "inactive"}
+  ]
+}

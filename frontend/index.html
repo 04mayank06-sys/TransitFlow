@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b3a">
+  <meta name="description" content="TransitFlow transportation operations and service planning workspace.">
+  <title>TransitFlow · Network overview</title>
+  <link rel="icon" href="/static/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/assets/leaflet.css">
+  <script defer src="/static/assets/chart.umd.js"></script>
+  <script defer src="/static/assets/leaflet.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <aside id="sidebar" class="sidebar" aria-label="TransitFlow sidebar">
+    <a class="brand" href="#overview" aria-label="TransitFlow overview">
+      <img src="/static/assets/mark.svg" width="37" height="37" alt="">
+      <span>Transit<span>Flow</span><small>Mobility intelligence</small></span>
+    </a>
+    <div id="network-card" class="network-card" aria-live="polite"></div>
+    <nav id="navigation" aria-label="Main navigation"></nav>
+    <div class="side-footer" id="side-footer"></div>
+  </aside>
+  <button type="button" class="mobile-scrim" id="mobile-scrim" aria-label="Close navigation" hidden></button>
+  <div class="frame">
+    <header class="topbar" id="topbar"></header>
+    <main id="workspace" class="workspace" tabindex="-1" aria-live="polite">
+      <div class="page-status"><span class="spinner" aria-hidden="true"></span> Loading TransitFlow</div>
+    </main>
+  </div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to use TransitFlow.</p></noscript>
+</body>
+</html>
