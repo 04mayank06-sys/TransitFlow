@@ -98,13 +98,6 @@ Tests use disposable SQLite databases and local fixtures. They cover route and v
 
 ## Optional deployment
 
-Docker Compose runs the same single application server with a persistent volume. It binds the host port to localhost.
-
-```powershell
-docker compose up --build
-docker compose down
-```
-
 For PostgreSQL install the `psycopg[binary]` driver and set `TRANSITFLOW_DATABASE_URL` to a `postgresql+psycopg://...` connection string. This build was verified against SQLite. The app has a local workspace profile. Before using it across a team, put authentication and role-based authorization in front of the application, set explicit allowed hosts and origins for the deployment, and establish database migrations and backups.
 
 ## Screenshots
