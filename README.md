@@ -9,7 +9,7 @@ Install 64-bit Python 3.12 if it is missing. From PowerShell in this project fol
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 pu
 ```
 
 Open [TransitFlow](http://127.0.0.1:8000) and use the **Bengaluru Demo Network**. Swagger is available at [API documentation](http://127.0.0.1:8000/docs). Stop the server with `Ctrl+C`. The first launch creates `data/transitflow.sqlite3` and seeds it once. Later starts preserve edits and imports.
